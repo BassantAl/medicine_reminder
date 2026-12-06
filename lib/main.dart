@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:medicine_reminder/core/di/service_locator.dart';
+import 'package:medicine_reminder/core/localization/cubit/local_cubit.dart';
 import 'package:medicine_reminder/core/routes/app_routes.dart';
 import 'package:medicine_reminder/core/services/shared_refernces_singletone.dart';
 import 'package:medicine_reminder/core/theme/app_theme.dart';
@@ -24,6 +25,7 @@ void main() async {
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ThemeCubit()),
+         BlocProvider(create: (context) => LocaleCubit()),
         BlocProvider(
           create: (context) => GetAllMedicinesCubit(
             getMedicinesUseCase: getIt<GetMedicinesUseCase>(),
@@ -90,25 +92,29 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ThemeCubit, ThemeMode>(
-      builder: (context, state) {
-        return MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: state,
-          locale: const Locale('ar'),
-          localizationsDelegates: [
-            S.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: S.delegate.supportedLocales,
-          routerConfig: AppRoutes.router,
-        );
-      },
-    );
-  }
+Widget build(BuildContext context) {
+  return BlocBuilder<ThemeCubit, ThemeMode>(
+    builder: (context, themeMode) {
+      return BlocBuilder<LocaleCubit, Locale>(
+        builder: (context, locale) {
+          return MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: themeMode,
+            locale: locale,
+            localizationsDelegates: [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: S.delegate.supportedLocales,
+            routerConfig: AppRoutes.router,
+          );
+        },
+      );
+    },
+  );
+}
 }

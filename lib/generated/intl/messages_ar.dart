@@ -28,6 +28,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "DeleteMedicine": MessageLookupByLibrary.simpleMessage("حذف الدواء"),
     "Dose": MessageLookupByLibrary.simpleMessage("الجرعة"),
     "EditMedicine": MessageLookupByLibrary.simpleMessage("تعديل الدواء"),
+    "about": MessageLookupByLibrary.simpleMessage("حول التطبيق"),
+    "aboutApp": MessageLookupByLibrary.simpleMessage("عن التطبيق"),
     "addDoseTime": MessageLookupByLibrary.simpleMessage("إضافة موعد جرعة"),
     "addInstructionsOrNotesOptional": MessageLookupByLibrary.simpleMessage(
       "أضف تعليمات أو ملاحظات (اختياري)",
@@ -37,16 +39,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "afterFood": MessageLookupByLibrary.simpleMessage("بعد الطعام"),
     "afternoon": MessageLookupByLibrary.simpleMessage("بعد الظهر"),
     "analytics": MessageLookupByLibrary.simpleMessage("الإحصائيات"),
+    "appLanguage": MessageLookupByLibrary.simpleMessage("لغة التطبيق"),
     "appName": MessageLookupByLibrary.simpleMessage("منبّه "),
     "appName1": MessageLookupByLibrary.simpleMessage("الدواء"),
+    "appVersion": MessageLookupByLibrary.simpleMessage("إصدار التطبيق"),
+    "appearance": MessageLookupByLibrary.simpleMessage("المظهر"),
+    "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "back": MessageLookupByLibrary.simpleMessage("رجوع"),
     "beforeFood": MessageLookupByLibrary.simpleMessage("قبل الطعام"),
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "chooseLanguage": MessageLookupByLibrary.simpleMessage("اختر اللغة"),
     "chooseMedicationDays": MessageLookupByLibrary.simpleMessage(
       "اختر أيام تناول الدواء",
     ),
+    "choosePreferredLanguage": MessageLookupByLibrary.simpleMessage(
+      "اختر لغتك المفضلة",
+    ),
+    "choosePreferredTheme": MessageLookupByLibrary.simpleMessage(
+      "اختر المظهر المناسب لك",
+    ),
+    "chooseTheme": MessageLookupByLibrary.simpleMessage("اختر المظهر"),
+    "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
     "custom": MessageLookupByLibrary.simpleMessage("مخصص"),
     "dailyDoses": MessageLookupByLibrary.simpleMessage("الجرعات اليومية"),
+    "dark": MessageLookupByLibrary.simpleMessage("داكن"),
+    "defaultSound": MessageLookupByLibrary.simpleMessage("الافتراضي"),
     "delete": MessageLookupByLibrary.simpleMessage("حذف"),
     "deleteMedicineConfirmation": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من حذف هذا الدواء؟",
@@ -65,6 +82,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "emptyStomach": MessageLookupByLibrary.simpleMessage("على معدة فارغة"),
     "enableReminders": MessageLookupByLibrary.simpleMessage("تفعيل التذكيرات"),
     "endDate": MessageLookupByLibrary.simpleMessage("تاريخ الانتهاء"),
+    "english": MessageLookupByLibrary.simpleMessage("الإنجليزية"),
     "enterMedicineInformationAndSchedule": MessageLookupByLibrary.simpleMessage(
       "أدخل بيانات الدواء ومواعيد تناوله.",
     ),
@@ -83,6 +101,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "getStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
     "invalidDose": MessageLookupByLibrary.simpleMessage("جرعة غير صالحة"),
+    "language": MessageLookupByLibrary.simpleMessage("اللغة"),
+    "learnMoreAboutApp": MessageLookupByLibrary.simpleMessage(
+      "تعرف على تطبيق منبّه الدواء",
+    ),
+    "light": MessageLookupByLibrary.simpleMessage("فاتح"),
     "loading": MessageLookupByLibrary.simpleMessage("جاري التحميل..."),
     "medicationSummary": MessageLookupByLibrary.simpleMessage("ملخص الأدوية"),
     "medicineDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الدواء"),
@@ -107,6 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noPlannedEndDate": MessageLookupByLibrary.simpleMessage(
       "لا يوجد تاريخ انتهاء محدد",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "onboardingPage1Subtitle": MessageLookupByLibrary.simpleMessage(
       "نظّم أدويتك وحدّد مواعيد جرعاتك\nبسهولة وفي مكان واحد.",
     ),
@@ -150,6 +174,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSetDoseForAllSelectedDays": MessageLookupByLibrary.simpleMessage(
       "يرجى تحديد جرعة لكل الأيام المختارة.",
     ),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+    "rateApp": MessageLookupByLibrary.simpleMessage("قيّم التطبيق"),
+    "readPrivacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "اقرأ سياسة الخصوصية",
+    ),
+    "receiveReminders": MessageLookupByLibrary.simpleMessage(
+      "استقبل تذكيرات بمواعيد جرعاتك",
+    ),
+    "reminderSound": MessageLookupByLibrary.simpleMessage("صوت التذكير"),
     "reminders": MessageLookupByLibrary.simpleMessage("التذكيرات"),
     "requiredField": MessageLookupByLibrary.simpleMessage("مطلوب"),
     "sameDoseDescription": MessageLookupByLibrary.simpleMessage(
@@ -170,13 +203,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "أدخلي الجرعة لكل يوم",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+    "shareFeedback": MessageLookupByLibrary.simpleMessage("شاركنا رأيك"),
+    "silent": MessageLookupByLibrary.simpleMessage("صامت"),
     "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
     "splashTitle": MessageLookupByLibrary.simpleMessage(
       "رفيقك اليومي لتذكيرك بمواعيد أدويتك",
     ),
     "startDate": MessageLookupByLibrary.simpleMessage("تاريخ البدء"),
     "sunday": MessageLookupByLibrary.simpleMessage("الأحد"),
+    "system": MessageLookupByLibrary.simpleMessage("حسب إعدادات الجهاز"),
     "taken": MessageLookupByLibrary.simpleMessage("تم التناول"),
+    "theme": MessageLookupByLibrary.simpleMessage("السمة"),
     "thisWeek": MessageLookupByLibrary.simpleMessage("هذا الأسبوع"),
     "threeTimesDaily": MessageLookupByLibrary.simpleMessage("ثلاث مرات يوميًا"),
     "thursday": MessageLookupByLibrary.simpleMessage("الخميس"),
@@ -185,6 +222,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tuesday": MessageLookupByLibrary.simpleMessage("الثلاثاء"),
     "twiceDaily": MessageLookupByLibrary.simpleMessage("مرتين يوميًا"),
     "upcoming": MessageLookupByLibrary.simpleMessage("قادمة"),
+    "version": MessageLookupByLibrary.simpleMessage("الإصدار"),
     "wednesday": MessageLookupByLibrary.simpleMessage("الأربعاء"),
     "weeklyChart": MessageLookupByLibrary.simpleMessage(
       "الرسم البياني الأسبوعي",

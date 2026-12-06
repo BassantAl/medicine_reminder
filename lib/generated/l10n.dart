@@ -834,6 +834,206 @@ class S {
       args: [],
     );
   }
+
+  /// `Appearance`
+  String get appearance {
+    return Intl.message('Appearance', name: 'appearance', desc: '', args: []);
+  }
+
+  /// `Theme`
+  String get theme {
+    return Intl.message('Theme', name: 'theme', desc: '', args: []);
+  }
+
+  /// `Choose Theme`
+  String get chooseTheme {
+    return Intl.message(
+      'Choose Theme',
+      name: 'chooseTheme',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose your preferred theme`
+  String get choosePreferredTheme {
+    return Intl.message(
+      'Choose your preferred theme',
+      name: 'choosePreferredTheme',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Light`
+  String get light {
+    return Intl.message('Light', name: 'light', desc: '', args: []);
+  }
+
+  /// `Dark`
+  String get dark {
+    return Intl.message('Dark', name: 'dark', desc: '', args: []);
+  }
+
+  /// `System`
+  String get system {
+    return Intl.message('System', name: 'system', desc: '', args: []);
+  }
+
+  /// `Language`
+  String get language {
+    return Intl.message('Language', name: 'language', desc: '', args: []);
+  }
+
+  /// `App Language`
+  String get appLanguage {
+    return Intl.message(
+      'App Language',
+      name: 'appLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose Language`
+  String get chooseLanguage {
+    return Intl.message(
+      'Choose Language',
+      name: 'chooseLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose your preferred language`
+  String get choosePreferredLanguage {
+    return Intl.message(
+      'Choose your preferred language',
+      name: 'choosePreferredLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Arabic`
+  String get arabic {
+    return Intl.message('Arabic', name: 'arabic', desc: '', args: []);
+  }
+
+  /// `English`
+  String get english {
+    return Intl.message('English', name: 'english', desc: '', args: []);
+  }
+
+  /// `Notifications`
+  String get notifications {
+    return Intl.message(
+      'Notifications',
+      name: 'notifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Receive reminders for scheduled doses`
+  String get receiveReminders {
+    return Intl.message(
+      'Receive reminders for scheduled doses',
+      name: 'receiveReminders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reminder Sound`
+  String get reminderSound {
+    return Intl.message(
+      'Reminder Sound',
+      name: 'reminderSound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Default`
+  String get defaultSound {
+    return Intl.message('Default', name: 'defaultSound', desc: '', args: []);
+  }
+
+  /// `Silent`
+  String get silent {
+    return Intl.message('Silent', name: 'silent', desc: '', args: []);
+  }
+
+  /// `About`
+  String get about {
+    return Intl.message('About', name: 'about', desc: '', args: []);
+  }
+
+  /// `About App`
+  String get aboutApp {
+    return Intl.message('About App', name: 'aboutApp', desc: '', args: []);
+  }
+
+  /// `Learn more about Medicine Reminder`
+  String get learnMoreAboutApp {
+    return Intl.message(
+      'Learn more about Medicine Reminder',
+      name: 'learnMoreAboutApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy Policy`
+  String get privacyPolicy {
+    return Intl.message(
+      'Privacy Policy',
+      name: 'privacyPolicy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Read our privacy policy`
+  String get readPrivacyPolicy {
+    return Intl.message(
+      'Read our privacy policy',
+      name: 'readPrivacyPolicy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rate App`
+  String get rateApp {
+    return Intl.message('Rate App', name: 'rateApp', desc: '', args: []);
+  }
+
+  /// `Share your feedback`
+  String get shareFeedback {
+    return Intl.message(
+      'Share your feedback',
+      name: 'shareFeedback',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `App Version`
+  String get appVersion {
+    return Intl.message('App Version', name: 'appVersion', desc: '', args: []);
+  }
+
+  /// `Version`
+  String get version {
+    return Intl.message('Version', name: 'version', desc: '', args: []);
+  }
+
+  /// `Close`
+  String get close {
+    return Intl.message('Close', name: 'close', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

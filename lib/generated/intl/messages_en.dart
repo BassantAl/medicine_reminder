@@ -27,6 +27,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "DeleteMedicine": MessageLookupByLibrary.simpleMessage("Delete Medicine"),
     "Dose": MessageLookupByLibrary.simpleMessage("Dose"),
     "EditMedicine": MessageLookupByLibrary.simpleMessage("Edit Medicine"),
+    "about": MessageLookupByLibrary.simpleMessage("About"),
+    "aboutApp": MessageLookupByLibrary.simpleMessage("About App"),
     "addDoseTime": MessageLookupByLibrary.simpleMessage("Add Dose Time"),
     "addInstructionsOrNotesOptional": MessageLookupByLibrary.simpleMessage(
       "Add instructions or notes (optional)",
@@ -36,16 +38,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "afterFood": MessageLookupByLibrary.simpleMessage("After Food"),
     "afternoon": MessageLookupByLibrary.simpleMessage("AFTERNOON"),
     "analytics": MessageLookupByLibrary.simpleMessage("Analytics"),
+    "appLanguage": MessageLookupByLibrary.simpleMessage("App Language"),
     "appName": MessageLookupByLibrary.simpleMessage("Medicine "),
     "appName1": MessageLookupByLibrary.simpleMessage("Reminder"),
+    "appVersion": MessageLookupByLibrary.simpleMessage("App Version"),
+    "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "back": MessageLookupByLibrary.simpleMessage("Back"),
     "beforeFood": MessageLookupByLibrary.simpleMessage("Before Food"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "chooseLanguage": MessageLookupByLibrary.simpleMessage("Choose Language"),
     "chooseMedicationDays": MessageLookupByLibrary.simpleMessage(
       "Choose the days you take your medicine",
     ),
+    "choosePreferredLanguage": MessageLookupByLibrary.simpleMessage(
+      "Choose your preferred language",
+    ),
+    "choosePreferredTheme": MessageLookupByLibrary.simpleMessage(
+      "Choose your preferred theme",
+    ),
+    "chooseTheme": MessageLookupByLibrary.simpleMessage("Choose Theme"),
+    "close": MessageLookupByLibrary.simpleMessage("Close"),
     "custom": MessageLookupByLibrary.simpleMessage("Custom"),
     "dailyDoses": MessageLookupByLibrary.simpleMessage("Daily Doses"),
+    "dark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "defaultSound": MessageLookupByLibrary.simpleMessage("Default"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
     "deleteMedicineConfirmation": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to delete this medicine?",
@@ -64,6 +81,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "emptyStomach": MessageLookupByLibrary.simpleMessage("On an empty stomach"),
     "enableReminders": MessageLookupByLibrary.simpleMessage("Enable Reminders"),
     "endDate": MessageLookupByLibrary.simpleMessage("End Date"),
+    "english": MessageLookupByLibrary.simpleMessage("English"),
     "enterMedicineInformationAndSchedule": MessageLookupByLibrary.simpleMessage(
       "Enter your medicine information and schedule.",
     ),
@@ -82,6 +100,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "getStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "invalidDose": MessageLookupByLibrary.simpleMessage("Invalid dose"),
+    "language": MessageLookupByLibrary.simpleMessage("Language"),
+    "learnMoreAboutApp": MessageLookupByLibrary.simpleMessage(
+      "Learn more about Medicine Reminder",
+    ),
+    "light": MessageLookupByLibrary.simpleMessage("Light"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading..."),
     "medicationSummary": MessageLookupByLibrary.simpleMessage(
       "Medication Summary",
@@ -110,6 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noPlannedEndDate": MessageLookupByLibrary.simpleMessage(
       "There is no planned end date",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "onboardingPage1Subtitle": MessageLookupByLibrary.simpleMessage(
       "Keep track of your medications and\nschedule your dose times with ease.",
     ),
@@ -155,6 +179,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSetDoseForAllSelectedDays": MessageLookupByLibrary.simpleMessage(
       "Please set a dose for all selected days.",
     ),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+    "rateApp": MessageLookupByLibrary.simpleMessage("Rate App"),
+    "readPrivacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Read our privacy policy",
+    ),
+    "receiveReminders": MessageLookupByLibrary.simpleMessage(
+      "Receive reminders for scheduled doses",
+    ),
+    "reminderSound": MessageLookupByLibrary.simpleMessage("Reminder Sound"),
     "reminders": MessageLookupByLibrary.simpleMessage("Reminders"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
     "sameDoseDescription": MessageLookupByLibrary.simpleMessage(
@@ -175,13 +208,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter the dose for each day",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "shareFeedback": MessageLookupByLibrary.simpleMessage(
+      "Share your feedback",
+    ),
+    "silent": MessageLookupByLibrary.simpleMessage("Silent"),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "splashTitle": MessageLookupByLibrary.simpleMessage(
       "Your medicines, on time.",
     ),
     "startDate": MessageLookupByLibrary.simpleMessage("Start Date"),
     "sunday": MessageLookupByLibrary.simpleMessage("Sun"),
+    "system": MessageLookupByLibrary.simpleMessage("System"),
     "taken": MessageLookupByLibrary.simpleMessage("Taken"),
+    "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "thisWeek": MessageLookupByLibrary.simpleMessage("This Week"),
     "threeTimesDaily": MessageLookupByLibrary.simpleMessage(
       "Three times daily",
@@ -196,6 +235,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tuesday": MessageLookupByLibrary.simpleMessage("Tue"),
     "twiceDaily": MessageLookupByLibrary.simpleMessage("Twice daily"),
     "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
+    "version": MessageLookupByLibrary.simpleMessage("Version"),
     "wednesday": MessageLookupByLibrary.simpleMessage("Wed"),
     "weeklyChart": MessageLookupByLibrary.simpleMessage("Weekly Chart"),
     "withFood": MessageLookupByLibrary.simpleMessage("With Food"),

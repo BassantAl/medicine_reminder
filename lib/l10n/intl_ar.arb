@@ -1,5 +1,4 @@
 {
-
      "appName":"منبّه ",
      "appName1": "الدواء",
      "splashTitle": "رفيقك اليومي لتذكيرك بمواعيد أدويتك",
@@ -105,6 +104,36 @@
 "thisWeek": "هذا الأسبوع",
 "weeklyChart": "الرسم البياني الأسبوعي",
 "medicinePerformance": "أداء الأدوية",
-"noDataAvailable": "لا توجد بيانات"
+"noDataAvailable": "لا توجد بيانات",
+  "appearance": "المظهر",
+  "theme": "السمة",
+  "chooseTheme": "اختر المظهر",
+  "choosePreferredTheme": "اختر المظهر المناسب لك",
+  "light": "فاتح",
+  "dark": "داكن",
+  "system": "حسب إعدادات الجهاز",
+    "language": "اللغة",
+  "appLanguage": "لغة التطبيق",
+  "chooseLanguage": "اختر اللغة",
+  "choosePreferredLanguage": "اختر لغتك المفضلة",
+  "arabic": "العربية",
+  "english": "الإنجليزية",
+    "reminders": "التذكيرات",
+  "notifications": "الإشعارات",
+  "receiveReminders": "استقبل تذكيرات بمواعيد جرعاتك",
+  "reminderSound": "صوت التذكير",
+  "defaultSound": "الافتراضي",
+  "silent": "صامت",
+    "about": "حول التطبيق",
+  "aboutApp": "عن التطبيق",
+  "learnMoreAboutApp": "تعرف على تطبيق منبّه الدواء",
+  "privacyPolicy": "سياسة الخصوصية",
+  "readPrivacyPolicy": "اقرأ سياسة الخصوصية",
+  "rateApp": "قيّم التطبيق",
+  "shareFeedback": "شاركنا رأيك",
+  "appVersion": "إصدار التطبيق",
+  "version": "الإصدار",
+  "close": "إغلاق"
+
 
 }
