@@ -34,7 +34,7 @@ dependencies:
   dots_indicator: ^4.0.1
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: 9.1.2
   flutter_launcher_icons: ^0.14.4
   flutter_localizations:
     sdk: flutter
@@ -60,7 +60,8 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 # The following section is specific to Flutter packages.
 flutter:
-
+  
+  generate: true
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

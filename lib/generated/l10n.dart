@@ -789,6 +789,51 @@ class S {
       args: [],
     );
   }
+
+  /// `Medication Summary`
+  String get medicationSummary {
+    return Intl.message(
+      'Medication Summary',
+      name: 'medicationSummary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This Week`
+  String get thisWeek {
+    return Intl.message('This Week', name: 'thisWeek', desc: '', args: []);
+  }
+
+  /// `Weekly Chart`
+  String get weeklyChart {
+    return Intl.message(
+      'Weekly Chart',
+      name: 'weeklyChart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Medicine Performance`
+  String get medicinePerformance {
+    return Intl.message(
+      'Medicine Performance',
+      name: 'medicinePerformance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No data available`
+  String get noDataAvailable {
+    return Intl.message(
+      'No data available',
+      name: 'noDataAvailable',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

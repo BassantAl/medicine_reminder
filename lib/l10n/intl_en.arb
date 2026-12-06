@@ -98,8 +98,11 @@
   "saveChanges": "Save Changes",
   "pleaseSelectAtLeastOneDay": "Please select at least one day",
   "duplicateDoseTimes": "Each dose must have a different time.",
-"pleaseSelectAllDoseTimes": "Please select a time for every dose."
-
-
+"pleaseSelectAllDoseTimes": "Please select a time for every dose.",
+"medicationSummary": "Medication Summary",
+"thisWeek": "This Week",
+"weeklyChart": "Weekly Chart",
+"medicinePerformance": "Medicine Performance",
+"noDataAvailable": "No data available"
 
 }

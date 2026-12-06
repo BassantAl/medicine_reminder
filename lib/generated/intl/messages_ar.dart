@@ -84,16 +84,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
     "invalidDose": MessageLookupByLibrary.simpleMessage("جرعة غير صالحة"),
     "loading": MessageLookupByLibrary.simpleMessage("جاري التحميل..."),
+    "medicationSummary": MessageLookupByLibrary.simpleMessage("ملخص الأدوية"),
     "medicineDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الدواء"),
     "medicineInformation": MessageLookupByLibrary.simpleMessage(
       "معلومات الدواء",
     ),
     "medicineName": MessageLookupByLibrary.simpleMessage("اسم الدواء"),
+    "medicinePerformance": MessageLookupByLibrary.simpleMessage("أداء الأدوية"),
     "missed": MessageLookupByLibrary.simpleMessage("لم يتم التناول"),
     "monday": MessageLookupByLibrary.simpleMessage("الإثنين"),
     "morning": MessageLookupByLibrary.simpleMessage("الصباح"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "night": MessageLookupByLibrary.simpleMessage("الليل"),
+    "noDataAvailable": MessageLookupByLibrary.simpleMessage("لا توجد بيانات"),
     "noInstruction": MessageLookupByLibrary.simpleMessage("بدون تعليمات"),
     "noMedicinesYet": MessageLookupByLibrary.simpleMessage(
       "لا توجد أدوية حتى الآن",
@@ -174,6 +177,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "startDate": MessageLookupByLibrary.simpleMessage("تاريخ البدء"),
     "sunday": MessageLookupByLibrary.simpleMessage("الأحد"),
     "taken": MessageLookupByLibrary.simpleMessage("تم التناول"),
+    "thisWeek": MessageLookupByLibrary.simpleMessage("هذا الأسبوع"),
     "threeTimesDaily": MessageLookupByLibrary.simpleMessage("ثلاث مرات يوميًا"),
     "thursday": MessageLookupByLibrary.simpleMessage("الخميس"),
     "todaysAdherence": MessageLookupByLibrary.simpleMessage("الالتزام اليوم"),
@@ -182,6 +186,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "twiceDaily": MessageLookupByLibrary.simpleMessage("مرتين يوميًا"),
     "upcoming": MessageLookupByLibrary.simpleMessage("قادمة"),
     "wednesday": MessageLookupByLibrary.simpleMessage("الأربعاء"),
+    "weeklyChart": MessageLookupByLibrary.simpleMessage(
+      "الرسم البياني الأسبوعي",
+    ),
     "withFood": MessageLookupByLibrary.simpleMessage("مع الطعام"),
   };
 }

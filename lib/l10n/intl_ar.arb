@@ -1,4 +1,5 @@
 {
+
      "appName":"منبّه ",
      "appName1": "الدواء",
      "splashTitle": "رفيقك اليومي لتذكيرك بمواعيد أدويتك",
@@ -99,6 +100,11 @@
   "pleaseSelectAtLeastOneDay": "يرجى اختيار يوم واحد على الأقل",
 
 "duplicateDoseTimes": "يجب اختيار وقت مختلف لكل جرعة.",
-"pleaseSelectAllDoseTimes": "يرجى تحديد وقت لكل جرعة."
+"pleaseSelectAllDoseTimes": "يرجى تحديد وقت لكل جرعة.",
+"medicationSummary": "ملخص الأدوية",
+"thisWeek": "هذا الأسبوع",
+"weeklyChart": "الرسم البياني الأسبوعي",
+"medicinePerformance": "أداء الأدوية",
+"noDataAvailable": "لا توجد بيانات"
 
 }

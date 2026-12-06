@@ -81,6 +81,21 @@ abstract class AppStyles {
     );
   }
 
+  static TextStyle bold22({required BuildContext context}) {
+    return Theme.of(context).textTheme.headlineSmall!.copyWith(
+      fontSize: getResponsiveFontsize(context: context, fontSize: 22),
+      fontWeight: FontWeight.bold,
+      color: Theme.of(context).colorScheme.onSurface,
+    );
+  }
+
+    static TextStyle bold42({required BuildContext context}) {
+    return Theme.of(context).textTheme.headlineSmall!.copyWith(
+      fontSize: getResponsiveFontsize(context: context, fontSize: 42),
+      fontWeight: FontWeight.bold,
+      color: Theme.of(context).colorScheme.onSurface,
+    );
+  }
   static TextStyle regular14({required BuildContext context, Color? color}) {
     return Theme.of(context).textTheme.bodyMedium!.copyWith(
       fontSize: getResponsiveFontsize(context: context, fontSize: 14),

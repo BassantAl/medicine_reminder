@@ -83,16 +83,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "invalidDose": MessageLookupByLibrary.simpleMessage("Invalid dose"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading..."),
+    "medicationSummary": MessageLookupByLibrary.simpleMessage(
+      "Medication Summary",
+    ),
     "medicineDetails": MessageLookupByLibrary.simpleMessage("Medicine Details"),
     "medicineInformation": MessageLookupByLibrary.simpleMessage(
       "Medicine Information",
     ),
     "medicineName": MessageLookupByLibrary.simpleMessage("Medicine Name"),
+    "medicinePerformance": MessageLookupByLibrary.simpleMessage(
+      "Medicine Performance",
+    ),
     "missed": MessageLookupByLibrary.simpleMessage("Missed"),
     "monday": MessageLookupByLibrary.simpleMessage("Mon"),
     "morning": MessageLookupByLibrary.simpleMessage("MORNING"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "night": MessageLookupByLibrary.simpleMessage("NIGHT"),
+    "noDataAvailable": MessageLookupByLibrary.simpleMessage(
+      "No data available",
+    ),
     "noInstruction": MessageLookupByLibrary.simpleMessage("No Instruction"),
     "noMedicinesYet": MessageLookupByLibrary.simpleMessage("No Medicines Yet"),
     "noMedicinesYetDescription": MessageLookupByLibrary.simpleMessage(
@@ -173,6 +182,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "startDate": MessageLookupByLibrary.simpleMessage("Start Date"),
     "sunday": MessageLookupByLibrary.simpleMessage("Sun"),
     "taken": MessageLookupByLibrary.simpleMessage("Taken"),
+    "thisWeek": MessageLookupByLibrary.simpleMessage("This Week"),
     "threeTimesDaily": MessageLookupByLibrary.simpleMessage(
       "Three times daily",
     ),
@@ -187,6 +197,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "twiceDaily": MessageLookupByLibrary.simpleMessage("Twice daily"),
     "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
     "wednesday": MessageLookupByLibrary.simpleMessage("Wed"),
+    "weeklyChart": MessageLookupByLibrary.simpleMessage("Weekly Chart"),
     "withFood": MessageLookupByLibrary.simpleMessage("With Food"),
   };
 }

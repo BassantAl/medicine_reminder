@@ -19,35 +19,52 @@ class HomeRepoImpl extends HomeRepo {
   Future<Either<Failure, List<HomeMedicineModel>>> getAllMedicines() async {
     try {
       final medicines = await homeLocalDataSource.getAllMedicines();
-      return Right(medicines);
+
+      final today = DateTime.now();
+
+      for (final medicine in medicines) {
+        final doseTimes = medicine.schedule?.doseTimes ?? [];
+
+        for (final dailyDose in medicine.dailyDoses) {
+          for (final doseTime in doseTimes) {
+            await doseHistoryLocalDataSource.markDoseAsMissedIfNeeded(
+              dailyDoseId: dailyDose.id!,
+              date: today,
+              doseTime: doseTime,
+            );
+          }
+        }
+      }
+
+      final updatedMedicines = await homeLocalDataSource.getAllMedicines();
+
+      return Right(updatedMedicines);
     } catch (e) {
       return Left(Failure(errorMessage: e.toString()));
     }
   }
 
   @override
-Future<Either<Failure, void>> manageDoesHistory({
-  required int dailyDoseId,
-  required DateTime date,
-  required String doseTime,
-  required DoesStatusEnum status,
-}) async {
-  try {
-    await doseHistoryLocalDataSource.manageDoesHistory(
-      dailyDoseId: dailyDoseId,
-      date: date,
-      doseTime: doseTime,
-      status: status,
-    );
+  Future<Either<Failure, void>> manageDoesHistory({
+    required int dailyDoseId,
+    required DateTime date,
+    required String doseTime,
+    required DoesStatusEnum status,
+  }) async {
+    try {
+      await doseHistoryLocalDataSource.manageDoesHistory(
+        dailyDoseId: dailyDoseId,
+        date: date,
+        doseTime: doseTime,
+        status: status,
+      );
 
-    return right(null);
-  } catch (e, stackTrace) {
-  debugPrint('Manage Dose History Error: $e');
-  debugPrintStack(stackTrace: stackTrace);
+      return right(null);
+    } catch (e, stackTrace) {
+      debugPrint('Manage Dose History Error: $e');
+      debugPrintStack(stackTrace: stackTrace);
 
-  return left(
-    Failure(errorMessage: e.toString()),
-  );
-}
-}
+      return left(Failure(errorMessage: e.toString()));
+    }
+  }
 }

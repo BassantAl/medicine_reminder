@@ -4,6 +4,11 @@ import 'package:medicine_reminder/features/add_medicine/data/data_sources/medici
 import 'package:medicine_reminder/features/add_medicine/data/repos/add_medicine_repo_impl.dart';
 import 'package:medicine_reminder/features/add_medicine/domain/repos/add_medicine_repo.dart';
 import 'package:medicine_reminder/features/add_medicine/domain/use_cases/add_medicine_use_case.dart';
+import 'package:medicine_reminder/features/analytics/data/data_sources/analytics_local_data_source.dart';
+import 'package:medicine_reminder/features/analytics/data/repos/analytics_repo_impl.dart';
+import 'package:medicine_reminder/features/analytics/domain/repos/analytics_repo.dart';
+import 'package:medicine_reminder/features/analytics/domain/use_cases/get_weekly_analytics_use_case.dart';
+import 'package:medicine_reminder/features/analytics/presentation/manager/cubit/analytics_cubit.dart';
 import 'package:medicine_reminder/features/edit_medicine/data/data_sources/update_medicine_details.dart';
 import 'package:medicine_reminder/features/edit_medicine/data/repos/edit_medicine_repo_impl.dart';
 import 'package:medicine_reminder/features/edit_medicine/domain/repos/edit_medicine_repo.dart';
@@ -101,4 +106,28 @@ void setUp() {
   getIt.registerFactory(
     () => DeleteMedicineCubit(getIt<DeleteMedicineUseCase>()),
   );
+
+  getIt.registerLazySingleton<AnalyticsLocalDataSource>(
+  () => AnalyticsLocalDataSource(
+    appDatabase: getIt(),
+  ),
+);
+
+getIt.registerLazySingleton<AnalyticsRepo>(
+  () => AnalyticsRepoImpl(
+    localDataSource: getIt(),
+  ),
+);
+
+getIt.registerLazySingleton<GetWeeklyAnalyticsUseCase>(
+  () => GetWeeklyAnalyticsUseCase(
+    analyticsRepo: getIt(),
+  ),
+);
+
+getIt.registerFactory<AnalyticsCubit>(
+  () => AnalyticsCubit(
+    getWeeklyAnalyticsUseCase: getIt(),
+  ),
+);
 }
