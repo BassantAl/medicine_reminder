@@ -120,6 +120,18 @@ class UpdateMedicineCubit extends Cubit<UpdateMedicineState> {
 
     doseTimes.removeAt(index);
   }
+  bool areDoseTimesValid() {
+  return doseTimes.isNotEmpty &&
+      doseTimes.every((time) => time.trim().isNotEmpty);
+}
+
+bool hasDuplicateDoseTimes() {
+  final normalizedTimes = doseTimes
+      .map((time) => time.trim())
+      .toList();
+
+  return normalizedTimes.toSet().length != normalizedTimes.length;
+}
 
 String _getNextDoseTime() {
   final now = TimeOfDay.now();

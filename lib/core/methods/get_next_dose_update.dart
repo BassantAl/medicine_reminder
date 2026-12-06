@@ -1,3 +1,4 @@
+
 import 'package:medicine_reminder/features/home/data/models/medicine_does_data.dart';
 
 DateTime? getNextDoseUpdate({
@@ -12,8 +13,10 @@ DateTime? getNextDoseUpdate({
           history.dailyDoseId == dose.dailyDose.id &&
           history.scheduledDate.year == now.year &&
           history.scheduledDate.month == now.month &&
-          history.scheduledDate.day == now.day,
+          history.scheduledDate.day == now.day &&
+          history.scheduledTime == dose.doseTime,
     );
+
     if (historyExists) continue;
 
     final parts = dose.doseTime.split(':');
@@ -30,6 +33,7 @@ DateTime? getNextDoseUpdate({
         minute > 59) {
       continue;
     }
+
     final scheduledDateTime = DateTime(
       now.year,
       now.month,
@@ -38,18 +42,23 @@ DateTime? getNextDoseUpdate({
       minute,
     );
 
-    final missedDataTime = scheduledDateTime.add(const Duration(minutes: 30));
+    final missedDateTime = scheduledDateTime.add(
+      const Duration(minutes: 30),
+    );
+
     DateTime? candidate;
 
     if (now.isBefore(scheduledDateTime)) {
       candidate = scheduledDateTime;
-    } else if (now.isBefore(missedDataTime)) {
-      candidate = missedDataTime;
+    } else if (now.isBefore(missedDateTime)) {
+      candidate = missedDateTime;
     }
+
     if (candidate != null &&
         (nextUpdate == null || candidate.isBefore(nextUpdate))) {
       nextUpdate = candidate;
     }
   }
+
   return nextUpdate;
 }

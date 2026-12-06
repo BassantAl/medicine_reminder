@@ -769,6 +769,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Each dose must have a different time.`
+  String get duplicateDoseTimes {
+    return Intl.message(
+      'Each dose must have a different time.',
+      name: 'duplicateDoseTimes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a time for every dose.`
+  String get pleaseSelectAllDoseTimes {
+    return Intl.message(
+      'Please select a time for every dose.',
+      name: 'pleaseSelectAllDoseTimes',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

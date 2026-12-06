@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -21,7 +22,6 @@ class AddMedicineButton extends StatelessWidget {
       listener: (context, state) {
         if (state is AddMedicineSuccess) {
           context.read<GetAllMedicinesCubit>().getAllMedicines();
-
           context.pop();
         }
       },
@@ -31,7 +31,9 @@ class AddMedicineButton extends StatelessWidget {
 
           return CustomPrimaryButton(
             showIcon: false,
-            text: isLoading ? S.of(context).loading : S.of(context).addMedicine,
+            text: isLoading
+                ? S.of(context).loading
+                : S.of(context).addMedicine,
             onPressed: () {
               if (isLoading) return;
 
@@ -42,17 +44,42 @@ class AddMedicineButton extends StatelessWidget {
               form.save();
 
               final cubit = context.read<AddMedicineCubit>();
+
               if (cubit.selectedDays.isEmpty) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(
-        S.of(context).pleaseSelectAtLeastOneDay,
-        style: AppStyles.bold18(context: context),
-      ),
-    ),
-  );
-  return;
-}
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      S.of(context).pleaseSelectAtLeastOneDay,
+                      style: AppStyles.bold18(context: context),
+                    ),
+                  ),
+                );
+                return;
+              }
+
+              if (!cubit.areDoseTimesValid()) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      S.of(context).pleaseSelectAllDoseTimes,
+                      style: AppStyles.bold18(context: context),
+                    ),
+                  ),
+                );
+                return;
+              }
+
+              if (cubit.hasDuplicateDoseTimes()) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      S.of(context).duplicateDoseTimes,
+                      style: AppStyles.bold18(context: context),
+                    ),
+                  ),
+                );
+                return;
+              }
 
               if (!cubit.hasAtLeastOneDose()) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -63,7 +90,6 @@ class AddMedicineButton extends StatelessWidget {
                     ),
                   ),
                 );
-
                 return;
               }
 
@@ -76,7 +102,6 @@ class AddMedicineButton extends StatelessWidget {
                     ),
                   ),
                 );
-
                 return;
               }
 

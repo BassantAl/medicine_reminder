@@ -96,8 +96,9 @@
   "delete": "حذف",
 "loading": "جاري التحميل...",
   "saveChanges": "حفظ التعديلات",
-  "pleaseSelectAtLeastOneDay": "يرجى اختيار يوم واحد على الأقل"
+  "pleaseSelectAtLeastOneDay": "يرجى اختيار يوم واحد على الأقل",
 
-
+"duplicateDoseTimes": "يجب اختيار وقت مختلف لكل جرعة.",
+"pleaseSelectAllDoseTimes": "يرجى تحديد وقت لكل جرعة."
 
 }

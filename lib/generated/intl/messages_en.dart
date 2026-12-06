@@ -57,6 +57,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "doseForEachDay": MessageLookupByLibrary.simpleMessage("Dose for each day"),
     "doseTimes": MessageLookupByLibrary.simpleMessage("Dose Times"),
     "dosesTaken": m0,
+    "duplicateDoseTimes": MessageLookupByLibrary.simpleMessage(
+      "Each dose must have a different time.",
+    ),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
     "emptyStomach": MessageLookupByLibrary.simpleMessage("On an empty stomach"),
     "enableReminders": MessageLookupByLibrary.simpleMessage("Enable Reminders"),
@@ -133,6 +136,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pleaseEnterValidDose": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid dose",
+    ),
+    "pleaseSelectAllDoseTimes": MessageLookupByLibrary.simpleMessage(
+      "Please select a time for every dose.",
     ),
     "pleaseSelectAtLeastOneDay": MessageLookupByLibrary.simpleMessage(
       "Please select at least one day",

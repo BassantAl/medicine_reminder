@@ -58,6 +58,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "doseForEachDay": MessageLookupByLibrary.simpleMessage("الجرعة لكل يوم"),
     "doseTimes": MessageLookupByLibrary.simpleMessage("مواعيد الجرعات"),
     "dosesTaken": m0,
+    "duplicateDoseTimes": MessageLookupByLibrary.simpleMessage(
+      "يجب اختيار وقت مختلف لكل جرعة.",
+    ),
     "duration": MessageLookupByLibrary.simpleMessage("المدة"),
     "emptyStomach": MessageLookupByLibrary.simpleMessage("على معدة فارغة"),
     "enableReminders": MessageLookupByLibrary.simpleMessage("تفعيل التذكيرات"),
@@ -134,6 +137,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pleaseEnterValidDose": MessageLookupByLibrary.simpleMessage(
       "من فضلك أدخل جرعة صحيحة",
+    ),
+    "pleaseSelectAllDoseTimes": MessageLookupByLibrary.simpleMessage(
+      "يرجى تحديد وقت لكل جرعة.",
     ),
     "pleaseSelectAtLeastOneDay": MessageLookupByLibrary.simpleMessage(
       "يرجى اختيار يوم واحد على الأقل",

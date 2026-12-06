@@ -96,7 +96,9 @@
   "delete": "Delete",
     "loading": "Loading...",
   "saveChanges": "Save Changes",
-  "pleaseSelectAtLeastOneDay": "Please select at least one day"
+  "pleaseSelectAtLeastOneDay": "Please select at least one day",
+  "duplicateDoseTimes": "Each dose must have a different time.",
+"pleaseSelectAllDoseTimes": "Please select a time for every dose."
 
 
 

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medicine_reminder/core/routes/app_routes.dart';
-
+import 'package:medicine_reminder/core/theme/app_styles.dart';
 import 'package:medicine_reminder/core/widgets/custom_button.dart';
 import 'package:medicine_reminder/features/edit_medicine/presentation/manager/update_medicine_cubit/update_medicine_cubit.dart';
 import 'package:medicine_reminder/features/home/presentation/manager/get_all_medicines_cubit/get_all_medicines_cubit.dart';
@@ -24,9 +24,7 @@ class EditMedicineButton extends StatelessWidget {
       listener: (context, state) {
         if (state is UpdateMedicineSuccess) {
           context.read<GetAllMedicinesCubit>().getAllMedicines();
-
-              context.go(AppRoutes.homeView);
-           
+          context.go(AppRoutes.homeView);
         }
 
         if (state is UpdateMedicineFailure) {
@@ -55,6 +53,30 @@ class EditMedicineButton extends StatelessWidget {
 
               if (!cubit.hasChanges()) {
                 context.go(AppRoutes.homeView);
+                return;
+              }
+
+              if (!cubit.areDoseTimesValid()) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      S.of(context).pleaseSelectAllDoseTimes,
+                      style: AppStyles.bold18(context: context),
+                    ),
+                  ),
+                );
+                return;
+              }
+
+              if (cubit.hasDuplicateDoseTimes()) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      S.of(context).duplicateDoseTimes,
+                      style: AppStyles.bold18(context: context),
+                    ),
+                  ),
+                );
                 return;
               }
 

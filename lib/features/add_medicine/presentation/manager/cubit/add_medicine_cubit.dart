@@ -108,7 +108,13 @@ class AddMedicineCubit extends Cubit<AddMedicineState> {
   void updateDoseForDay(int day, double dose) {
     dosesByDay[day] = dose;
   }
-
+bool hasDuplicateDoseTimes() {
+  return doseTimes.toSet().length != doseTimes.length;
+}
+bool areDoseTimesValid() {
+  return doseTimes.isNotEmpty &&
+      doseTimes.every((time) => time.isNotEmpty);
+}
   bool hasAtLeastOneDose() {
     return dosesByDay.values.any((dose) => dose > 0);
   }
