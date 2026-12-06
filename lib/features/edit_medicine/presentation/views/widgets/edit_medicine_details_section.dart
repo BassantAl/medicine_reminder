@@ -32,6 +32,12 @@ class EditMedicineDetailsSection extends StatelessWidget {
 
         CustomTextFeild(
           initialValue: homeMedicineModel.medicine.name,
+          validator: (value) {
+            if (value == null || value.trim().isEmpty) {
+              return localization.pleaseEnterMedicineName;
+            }
+            return null;
+          },
           onSaved: (value) {
             if (value != null && value.trim().isNotEmpty) {
               context.read<UpdateMedicineCubit>().updateMedicineName(
@@ -58,5 +64,3 @@ class EditMedicineDetailsSection extends StatelessWidget {
     );
   }
 }
-
-

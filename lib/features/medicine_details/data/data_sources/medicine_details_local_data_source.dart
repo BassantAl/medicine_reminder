@@ -102,10 +102,16 @@ class MedicineDetailsLocalDataSource {
       }
     }
 
+    final filteredDailyDoses = schedule == null
+        ? <DailyDoesModel>[]
+        : dailyDoses.values
+              .where((dose) => schedule.selectedDays.contains(dose.dayOfWeek))
+              .toList();
+
     return HomeMedicineModel(
       medicine: medicine,
       schedule: schedule,
-      dailyDoses: dailyDoses.values.toList(),
+      dailyDoses: filteredDailyDoses,
       doseHistories: doseHistories.values.toList(),
     );
   }

@@ -38,36 +38,40 @@ class _FrequencyAndDoesTimesSectionState
   }
 
   // Get the saved time from UpdateMedicineCubit.
-String? _getInitialTime(int index) {
-  if (!widget.isEdit) return null;
+  String? _getInitialTime(int index) {
+    if (!widget.isEdit) return null;
 
-  final doseTimes = context.read<UpdateMedicineCubit>().doseTimes;
+    final doseTimes = context.read<UpdateMedicineCubit>().doseTimes;
 
-  if (index >= doseTimes.length) return null;
+    if (index >= doseTimes.length) return null;
 
-  final time = doseTimes[index];
+    final time = doseTimes[index];
 
-  return time.isEmpty ? null : time;
-}
+    return time.isEmpty ? null : time;
+  }
 
   void _updateFrequency(MedicationFrequency value) {
     final count = switch (value) {
       MedicationFrequency.onceDaily => 1,
       MedicationFrequency.twiceDaily => 2,
       MedicationFrequency.threeTimesDaily => 3,
-      MedicationFrequency.custom => 0,
+      MedicationFrequency.custom => null,
     };
 
     if (widget.isEdit) {
       final cubit = context.read<UpdateMedicineCubit>();
 
       cubit.updateFrequency(value.name);
-      cubit.resetDoseTimes(count);
+      if (count != null) {
+        cubit.resetDoseTimes(count);
+      }
     } else {
       final cubit = context.read<AddMedicineCubit>();
 
       cubit.updateFrequency(value.name);
-      cubit.resetDoseTimes(count);
+      if (count != null) {
+        cubit.resetDoseTimes(count);
+      }
     }
   }
 

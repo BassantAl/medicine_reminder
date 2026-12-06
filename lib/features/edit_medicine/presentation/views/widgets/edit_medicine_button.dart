@@ -56,6 +56,18 @@ class EditMedicineButton extends StatelessWidget {
                 return;
               }
 
+              if (cubit.selectedDays.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      S.of(context).pleaseSelectAtLeastOneDay,
+                      style: AppStyles.bold18(context: context),
+                    ),
+                  ),
+                );
+                return;
+              }
+
               if (!cubit.areDoseTimesValid()) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(

@@ -28,30 +28,34 @@ class DailyDoseItem extends StatelessWidget {
     return Row(
       children: [
         const SizedBox(width: 8),
-        Icon(
-          Icons.event_available_outlined,
-          size: 20,
-          color: colors.primary,
-        ),
+        Icon(Icons.event_available_outlined, size: 20, color: colors.primary),
         const SizedBox(width: 12),
 
         Expanded(
           child: Text(
             day.getLocal(context),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
 
         SizedBox(
           width: 110,
           child: CustomTextFeild(
-            initialValue: initialDose?.toString(), 
-            hintText: localization.Dose,
-            keyboardType: const TextInputType.numberWithOptions(
-              decimal: true,
-            ),
+            initialValue: initialDose?.toString(),
+            hintText: localization.dose,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return localization.pleaseEnterDoseAmount;
+              }
+              final dose = double.tryParse(value.trim());
+              if (dose == null || dose <= 0) {
+                return localization.pleaseEnterValidDose;
+              }
+              return null;
+            },
             onSaved: (value) {
               if (sameDoseEveryDay) return;
 
@@ -61,14 +65,14 @@ class DailyDoseItem extends StatelessWidget {
 
               if (isEdit) {
                 context.read<UpdateMedicineCubit>().updateDoseForDay(
-                      day.index,
-                      dose,
-                    );
+                  day.index,
+                  dose,
+                );
               } else {
                 context.read<AddMedicineCubit>().updateDoseForDay(
-                      day.index,
-                      dose,
-                    );
+                  day.index,
+                  dose,
+                );
               }
             },
           ),

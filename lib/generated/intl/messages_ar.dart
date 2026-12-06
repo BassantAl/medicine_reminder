@@ -25,9 +25,6 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "DeleteMedicine": MessageLookupByLibrary.simpleMessage("حذف الدواء"),
-    "Dose": MessageLookupByLibrary.simpleMessage("الجرعة"),
-    "EditMedicine": MessageLookupByLibrary.simpleMessage("تعديل الدواء"),
     "about": MessageLookupByLibrary.simpleMessage("حول التطبيق"),
     "aboutApp": MessageLookupByLibrary.simpleMessage("عن التطبيق"),
     "addDoseTime": MessageLookupByLibrary.simpleMessage("إضافة موعد جرعة"),
@@ -65,12 +62,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "dark": MessageLookupByLibrary.simpleMessage("داكن"),
     "defaultSound": MessageLookupByLibrary.simpleMessage("الافتراضي"),
     "delete": MessageLookupByLibrary.simpleMessage("حذف"),
+    "deleteMedicine": MessageLookupByLibrary.simpleMessage("حذف الدواء"),
     "deleteMedicineConfirmation": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من حذف هذا الدواء؟",
     ),
     "differentDoseDescription": MessageLookupByLibrary.simpleMessage(
       "تحديد جرعة مختلفة لكل يوم",
     ),
+    "dose": MessageLookupByLibrary.simpleMessage("الجرعة"),
     "doseAmount": MessageLookupByLibrary.simpleMessage("مقدار الجرعة"),
     "doseForEachDay": MessageLookupByLibrary.simpleMessage("الجرعة لكل يوم"),
     "doseTimes": MessageLookupByLibrary.simpleMessage("مواعيد الجرعات"),
@@ -79,6 +78,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "يجب اختيار وقت مختلف لكل جرعة.",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("المدة"),
+    "editMedicine": MessageLookupByLibrary.simpleMessage("تعديل الدواء"),
     "emptyStomach": MessageLookupByLibrary.simpleMessage("على معدة فارغة"),
     "enableReminders": MessageLookupByLibrary.simpleMessage("تفعيل التذكيرات"),
     "endDate": MessageLookupByLibrary.simpleMessage("تاريخ الانتهاء"),
@@ -183,6 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "استقبل تذكيرات بمواعيد جرعاتك",
     ),
     "reminderSound": MessageLookupByLibrary.simpleMessage("صوت التذكير"),
+    "reminderTime": MessageLookupByLibrary.simpleMessage("أوقات التذكير"),
     "reminders": MessageLookupByLibrary.simpleMessage("التذكيرات"),
     "requiredField": MessageLookupByLibrary.simpleMessage("مطلوب"),
     "sameDoseDescription": MessageLookupByLibrary.simpleMessage(

@@ -33,11 +33,16 @@ class TodaysAdherenceWidget extends StatelessWidget {
               style: AppStyles.semiBold18(context: context),
             ),
             subtitle: Text(
-              localization.dosesTaken(counts[DoesStatusEnum.taken]!,countAllDoses ),
+              localization.dosesTaken(
+                counts[DoesStatusEnum.taken]!,
+                countAllDoses,
+              ),
               style: AppStyles.regular14(context: context),
             ),
             trailing: CircularAdherenceIndicator(
-              percentage: ( counts[DoesStatusEnum.taken]!/ countAllDoses) * 100,
+              percentage: countAllDoses == 0
+                  ? 0
+                  : (counts[DoesStatusEnum.taken]! / countAllDoses) * 100,
             ),
           ),
           const SizedBox(height: 10),

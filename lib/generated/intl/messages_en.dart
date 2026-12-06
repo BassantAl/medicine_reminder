@@ -24,9 +24,6 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "DeleteMedicine": MessageLookupByLibrary.simpleMessage("Delete Medicine"),
-    "Dose": MessageLookupByLibrary.simpleMessage("Dose"),
-    "EditMedicine": MessageLookupByLibrary.simpleMessage("Edit Medicine"),
     "about": MessageLookupByLibrary.simpleMessage("About"),
     "aboutApp": MessageLookupByLibrary.simpleMessage("About App"),
     "addDoseTime": MessageLookupByLibrary.simpleMessage("Add Dose Time"),
@@ -64,12 +61,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "defaultSound": MessageLookupByLibrary.simpleMessage("Default"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "deleteMedicine": MessageLookupByLibrary.simpleMessage("Delete Medicine"),
     "deleteMedicineConfirmation": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to delete this medicine?",
     ),
     "differentDoseDescription": MessageLookupByLibrary.simpleMessage(
       "Set a different dose for each day",
     ),
+    "dose": MessageLookupByLibrary.simpleMessage("Dose"),
     "doseAmount": MessageLookupByLibrary.simpleMessage("Dose Amount"),
     "doseForEachDay": MessageLookupByLibrary.simpleMessage("Dose for each day"),
     "doseTimes": MessageLookupByLibrary.simpleMessage("Dose Times"),
@@ -78,6 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Each dose must have a different time.",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
+    "editMedicine": MessageLookupByLibrary.simpleMessage("Edit Medicine"),
     "emptyStomach": MessageLookupByLibrary.simpleMessage("On an empty stomach"),
     "enableReminders": MessageLookupByLibrary.simpleMessage("Enable Reminders"),
     "endDate": MessageLookupByLibrary.simpleMessage("End Date"),
@@ -188,6 +188,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Receive reminders for scheduled doses",
     ),
     "reminderSound": MessageLookupByLibrary.simpleMessage("Reminder Sound"),
+    "reminderTime": MessageLookupByLibrary.simpleMessage("Reminder Time"),
     "reminders": MessageLookupByLibrary.simpleMessage("Reminders"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
     "sameDoseDescription": MessageLookupByLibrary.simpleMessage(

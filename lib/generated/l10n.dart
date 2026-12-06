@@ -225,6 +225,11 @@ class S {
     return Intl.message('Dose Amount', name: 'doseAmount', desc: '', args: []);
   }
 
+  /// `Dose`
+  String get dose {
+    return Intl.message('Dose', name: 'dose', desc: '', args: []);
+  }
+
   /// `Food Instructions`
   String get foodInstructions {
     return Intl.message(
@@ -260,6 +265,16 @@ class S {
     return Intl.message('With Food', name: 'withFood', desc: '', args: []);
   }
 
+  /// `On an empty stomach`
+  String get emptyStomach {
+    return Intl.message(
+      'On an empty stomach',
+      name: 'emptyStomach',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Enter your medicine information and schedule.`
   String get enterMedicineInformationAndSchedule {
     return Intl.message(
@@ -290,36 +305,6 @@ class S {
     );
   }
 
-  /// `On an empty stomach`
-  String get emptyStomach {
-    return Intl.message(
-      'On an empty stomach',
-      name: 'emptyStomach',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Schedule`
-  String get schedule {
-    return Intl.message('Schedule', name: 'schedule', desc: '', args: []);
-  }
-
-  /// `Start Date`
-  String get startDate {
-    return Intl.message('Start Date', name: 'startDate', desc: '', args: []);
-  }
-
-  /// `End Date`
-  String get endDate {
-    return Intl.message('End Date', name: 'endDate', desc: '', args: []);
-  }
-
-  /// `Frequency`
-  String get frequency {
-    return Intl.message('Frequency', name: 'frequency', desc: '', args: []);
-  }
-
   /// `Once daily`
   String get onceDaily {
     return Intl.message('Once daily', name: 'onceDaily', desc: '', args: []);
@@ -343,6 +328,36 @@ class S {
   /// `Custom`
   String get custom {
     return Intl.message('Custom', name: 'custom', desc: '', args: []);
+  }
+
+  /// `Schedule`
+  String get schedule {
+    return Intl.message('Schedule', name: 'schedule', desc: '', args: []);
+  }
+
+  /// `Start Date`
+  String get startDate {
+    return Intl.message('Start Date', name: 'startDate', desc: '', args: []);
+  }
+
+  /// `End Date`
+  String get endDate {
+    return Intl.message('End Date', name: 'endDate', desc: '', args: []);
+  }
+
+  /// `Frequency`
+  String get frequency {
+    return Intl.message('Frequency', name: 'frequency', desc: '', args: []);
+  }
+
+  /// `Reminder Time`
+  String get reminderTime {
+    return Intl.message(
+      'Reminder Time',
+      name: 'reminderTime',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Dose Times`
@@ -540,11 +555,6 @@ class S {
     );
   }
 
-  /// `Dose`
-  String get Dose {
-    return Intl.message('Dose', name: 'Dose', desc: '', args: []);
-  }
-
   /// `Please enter medicine name`
   String get pleaseEnterMedicineName {
     return Intl.message(
@@ -575,6 +585,11 @@ class S {
     );
   }
 
+  /// `Required`
+  String get requiredField {
+    return Intl.message('Required', name: 'requiredField', desc: '', args: []);
+  }
+
   /// `Invalid dose`
   String get invalidDose {
     return Intl.message(
@@ -583,11 +598,6 @@ class S {
       desc: '',
       args: [],
     );
-  }
-
-  /// `Required`
-  String get requiredField {
-    return Intl.message('Required', name: 'requiredField', desc: '', args: []);
   }
 
   /// `Today's Medicines`
@@ -680,6 +690,36 @@ class S {
     );
   }
 
+  /// `Please select at least one day`
+  String get pleaseSelectAtLeastOneDay {
+    return Intl.message(
+      'Please select at least one day',
+      name: 'pleaseSelectAtLeastOneDay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Each dose must have a different time.`
+  String get duplicateDoseTimes {
+    return Intl.message(
+      'Each dose must have a different time.',
+      name: 'duplicateDoseTimes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a time for every dose.`
+  String get pleaseSelectAllDoseTimes {
+    return Intl.message(
+      'Please select a time for every dose.',
+      name: 'pleaseSelectAllDoseTimes',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Schedule Information`
   String get scheduleInformation {
     return Intl.message(
@@ -706,20 +746,20 @@ class S {
   }
 
   /// `Delete Medicine`
-  String get DeleteMedicine {
+  String get deleteMedicine {
     return Intl.message(
       'Delete Medicine',
-      name: 'DeleteMedicine',
+      name: 'deleteMedicine',
       desc: '',
       args: [],
     );
   }
 
   /// `Edit Medicine`
-  String get EditMedicine {
+  String get editMedicine {
     return Intl.message(
       'Edit Medicine',
-      name: 'EditMedicine',
+      name: 'editMedicine',
       desc: '',
       args: [],
     );
@@ -755,36 +795,6 @@ class S {
     return Intl.message(
       'Save Changes',
       name: 'saveChanges',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Please select at least one day`
-  String get pleaseSelectAtLeastOneDay {
-    return Intl.message(
-      'Please select at least one day',
-      name: 'pleaseSelectAtLeastOneDay',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Each dose must have a different time.`
-  String get duplicateDoseTimes {
-    return Intl.message(
-      'Each dose must have a different time.',
-      name: 'duplicateDoseTimes',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Please select a time for every dose.`
-  String get pleaseSelectAllDoseTimes {
-    return Intl.message(
-      'Please select a time for every dose.',
-      name: 'pleaseSelectAllDoseTimes',
       desc: '',
       args: [],
     );

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -11,10 +10,7 @@ import 'package:medicine_reminder/features/home/data/models/home_medicines_model
 import 'package:medicine_reminder/generated/l10n.dart';
 
 class EditMedicineView extends StatelessWidget {
-  const EditMedicineView({
-    super.key,
-    required this.homeMedicineModel,
-  });
+  const EditMedicineView({super.key, required this.homeMedicineModel});
 
   final HomeMedicineModel homeMedicineModel;
 
@@ -23,11 +19,11 @@ class EditMedicineView extends StatelessWidget {
     final localization = S.of(context);
 
     return BlocProvider(
-      create: (context) => getIt<UpdateMedicineCubit>()
-        ..initializeMedicine(homeMedicineModel),
+      create: (context) =>
+          getIt<UpdateMedicineCubit>()..initializeMedicine(homeMedicineModel),
       child: Scaffold(
         appBar: AppBar(
-          title: Text(localization.EditMedicine),
+          title: Text(localization.editMedicine),
           leading: IconButton(
             onPressed: () {
               context.go(AppRoutes.homeView);
@@ -35,12 +31,8 @@ class EditMedicineView extends StatelessWidget {
             icon: const Icon(Icons.arrow_back),
           ),
         ),
-        body: EditMedicineViewBody(
-          homeMedicineModel: homeMedicineModel,
-        ),
+        body: EditMedicineViewBody(homeMedicineModel: homeMedicineModel),
       ),
     );
   }
 }
-
-

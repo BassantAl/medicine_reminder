@@ -1,3 +1,4 @@
+
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
@@ -16,7 +17,7 @@ part 'update_medicine_state.dart';
 
 class UpdateMedicineCubit extends Cubit<UpdateMedicineState> {
   UpdateMedicineCubit({required this.updateMedicineUseCase})
-    : super(UpdateMedicineInitial());
+      : super(UpdateMedicineInitial());
 
   final UpdateMedicineUseCase updateMedicineUseCase;
 
@@ -120,32 +121,41 @@ class UpdateMedicineCubit extends Cubit<UpdateMedicineState> {
 
     doseTimes.removeAt(index);
   }
+
   bool areDoseTimesValid() {
-  return doseTimes.isNotEmpty &&
-      doseTimes.every((time) => time.trim().isNotEmpty);
-}
+    return doseTimes.isNotEmpty &&
+        doseTimes.every((time) => time.trim().isNotEmpty);
+  }
 
-bool hasDuplicateDoseTimes() {
-  final normalizedTimes = doseTimes
-      .map((time) => time.trim())
-      .toList();
+  bool hasDuplicateDoseTimes() {
+    final normalizedTimes = doseTimes.map((time) => time.trim()).toList();
 
-  return normalizedTimes.toSet().length != normalizedTimes.length;
-}
+    return normalizedTimes.toSet().length != normalizedTimes.length;
+  }
 
-String _getNextDoseTime() {
-  final now = TimeOfDay.now();
+  String _getNextDoseTime() {
+    final now = TimeOfDay.now();
 
-  return '${now.hour.toString().padLeft(2, '0')}:'
-      '${now.minute.toString().padLeft(2, '0')}';
-}
+    return '${now.hour.toString().padLeft(2, '0')}:'
+        '${now.minute.toString().padLeft(2, '0')}';
+  }
+
+  // Dates
 
   void updateStartDate(DateTime value) {
     startDate = value;
+
+    if (endDate != null &&
+        DateUtils.dateOnly(endDate!).isBefore(DateUtils.dateOnly(value))) {
+      endDate = null;
+    }
+
+    emit(UpdateMedicineFormUpdated());
   }
 
   void updateEndDate(DateTime? value) {
     endDate = value;
+    emit(UpdateMedicineFormUpdated());
   }
 
   void updateEnableNotifications(bool value) {
@@ -158,9 +168,12 @@ String _getNextDoseTime() {
 
   bool sameDoseEveryDay = true;
 
-  void initializeDailyDoses({required List<DailyDoesModel> dailyDoses}) {
+  void initializeDailyDoses({
+    required List<DailyDoesModel> dailyDoses,
+  }) {
     dosesByDay = {
-      for (final dose in dailyDoses) dose.dayOfWeek: dose.doseAmount,
+      for (final dose in dailyDoses)
+        dose.dayOfWeek: dose.doseAmount,
     };
 
     final uniqueDoses = dosesByDay.values.toSet();
@@ -178,8 +191,30 @@ String _getNextDoseTime() {
     }
   }
 
+  bool hasAtLeastOneDose() {
+    return selectedDays.any((day) {
+      final dose = dosesByDay[day];
+
+      return dose != null && dose.isFinite && dose > 0;
+    });
+  }
+
+  bool validateDailyDoses() {
+    if (selectedDays.isEmpty) return false;
+
+    for (final day in selectedDays) {
+      final dose = dosesByDay[day];
+
+      if (dose == null || !dose.isFinite || dose <= 0) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   List<DailyDoesModel> getDailyDoses() {
-    return selectedDays.where((day) => dosesByDay.containsKey(day)).map((day) {
+    return selectedDays.map((day) {
       return DailyDoesModel(
         scheduleId: scheduleId ?? 0,
         dayOfWeek: day,
@@ -193,12 +228,10 @@ String _getNextDoseTime() {
   void initializeMedicine(HomeMedicineModel data) {
     _originalMedicine = data;
 
-    // Medicine
     medicineName = data.medicine.name;
     foodInstruction = data.medicine.foodInstruction;
     notes = data.medicine.notes ?? '';
 
-    // Schedule
     final schedule = data.schedule;
 
     if (schedule != null) {
@@ -217,7 +250,6 @@ String _getNextDoseTime() {
       enableNotifications = schedule.enableNotifications;
     }
 
-    // Daily Doses
     initializeDailyDoses(dailyDoses: data.dailyDoses);
 
     emit(UpdateMedicineFormUpdated());
@@ -233,7 +265,6 @@ String _getNextDoseTime() {
     final originalMedicine = original.medicine;
     final originalSchedule = original.schedule;
 
-    // Medicine Information
     if (medicineName != originalMedicine.name) return true;
 
     if (foodInstruction != originalMedicine.foodInstruction) {
@@ -242,7 +273,6 @@ String _getNextDoseTime() {
 
     if (notes != (originalMedicine.notes ?? '')) return true;
 
-    // Schedule Information
     if (originalSchedule == null) return true;
 
     if (frequency != originalSchedule.frequency) return true;
@@ -263,9 +293,9 @@ String _getNextDoseTime() {
       return true;
     }
 
-    // Daily Doses
     final originalDoses = {
-      for (final dose in original.dailyDoses) dose.dayOfWeek: dose.doseAmount,
+      for (final dose in original.dailyDoses)
+        dose.dayOfWeek: dose.doseAmount,
     };
 
     if (dosesByDay.length != originalDoses.length) return true;
@@ -291,7 +321,11 @@ String _getNextDoseTime() {
 
   // Save Updated Medicine
 
-  Future<void> updateMedicine({required int medicineId}) async {
+  Future<void> updateMedicine({
+    required int medicineId,
+  }) async {
+    if (isClosed) return;
+
     emit(UpdateMedicineLoading());
 
     try {
@@ -320,6 +354,8 @@ String _getNextDoseTime() {
         dailyDoses: getDailyDoses(),
       );
 
+      if (isClosed) return;
+
       result.fold(
         (failure) {
           emit(UpdateMedicineFailure(failure));
@@ -329,7 +365,13 @@ String _getNextDoseTime() {
         },
       );
     } catch (e) {
-      emit(UpdateMedicineFailure(Failure(errorMessage: e.toString())));
+      if (isClosed) return;
+
+      emit(
+        UpdateMedicineFailure(
+          Failure(errorMessage: e.toString()),
+        ),
+      );
     }
   }
 }

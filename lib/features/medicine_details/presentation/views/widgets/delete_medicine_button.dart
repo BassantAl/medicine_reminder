@@ -25,7 +25,7 @@ class DeleteMedicineButton extends StatelessWidget {
       child: CustomPrimaryButton(
         showIcon: false,
         color: Theme.of(context).extension<MedicineStatusColors>()!.missed,
-        text: localization.DeleteMedicine,
+        text: localization.deleteMedicine,
         onPressed: () {
           showDialog(
             context: context,
@@ -35,7 +35,7 @@ class DeleteMedicineButton extends StatelessWidget {
 
                 child: AlertDialog(
                   title: Text(
-                    localization.DeleteMedicine,
+                    localization.deleteMedicine,
                     style: AppStyles.bold20(context: context),
                   ),
                   content: Text(

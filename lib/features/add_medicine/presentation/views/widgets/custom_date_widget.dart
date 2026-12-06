@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -43,10 +44,21 @@ class _CustomDateWidgetState extends State<CustomDateWidget> {
   }
 
   Future<void> selectDate() async {
+    final DateTime firstDate = widget.isStartDate
+        ? DateTime(2020)
+        : widget.isEdit
+            ? context.read<UpdateMedicineCubit>().startDate
+            : context.read<AddMedicineCubit>().startDate;
+
+    final DateTime dateOnlyFirstDate = DateUtils.dateOnly(firstDate);
+    final DateTime dateOnlySelectedDate = DateUtils.dateOnly(selectedDate);
+
     final DateTime? pickedDate = await showDatePicker(
       context: context,
-      initialDate: selectedDate,
-      firstDate: DateTime(2020),
+      initialDate: dateOnlySelectedDate.isBefore(dateOnlyFirstDate)
+          ? dateOnlyFirstDate
+          : dateOnlySelectedDate,
+      firstDate: dateOnlyFirstDate,
       lastDate: DateTime(2100),
     );
 
@@ -61,6 +73,13 @@ class _CustomDateWidgetState extends State<CustomDateWidget> {
 
       if (widget.isStartDate) {
         cubit.updateStartDate(pickedDate);
+
+        if (cubit.endDate != null &&
+            DateUtils.dateOnly(cubit.endDate!).isBefore(
+              DateUtils.dateOnly(pickedDate),
+            )) {
+          cubit.updateEndDate(null);
+        }
       } else {
         cubit.updateEndDate(pickedDate);
       }
@@ -69,6 +88,13 @@ class _CustomDateWidgetState extends State<CustomDateWidget> {
 
       if (widget.isStartDate) {
         cubit.updateStartDate(pickedDate);
+
+        if (cubit.endDate != null &&
+            DateUtils.dateOnly(cubit.endDate!).isBefore(
+              DateUtils.dateOnly(pickedDate),
+            )) {
+          cubit.updateEndDate(null);
+        }
       } else {
         cubit.updateEndDate(pickedDate);
       }

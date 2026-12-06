@@ -92,10 +92,12 @@ class AddMedicineCubit extends Cubit<AddMedicineState> {
 
   void updateStartDate(DateTime value) {
     startDate = value;
+    emit(AddMedicineFormUpdated());
   }
 
   void updateEndDate(DateTime? value) {
     endDate = value;
+    emit(AddMedicineFormUpdated());
   }
 
   void updateEnableNotifications(bool value) {
@@ -108,13 +110,15 @@ class AddMedicineCubit extends Cubit<AddMedicineState> {
   void updateDoseForDay(int day, double dose) {
     dosesByDay[day] = dose;
   }
-bool hasDuplicateDoseTimes() {
-  return doseTimes.toSet().length != doseTimes.length;
-}
-bool areDoseTimesValid() {
-  return doseTimes.isNotEmpty &&
-      doseTimes.every((time) => time.isNotEmpty);
-}
+
+  bool hasDuplicateDoseTimes() {
+    return doseTimes.toSet().length != doseTimes.length;
+  }
+
+  bool areDoseTimesValid() {
+    return doseTimes.isNotEmpty && doseTimes.every((time) => time.isNotEmpty);
+  }
+
   bool hasAtLeastOneDose() {
     return dosesByDay.values.any((dose) => dose > 0);
   }
@@ -149,13 +153,13 @@ bool areDoseTimesValid() {
     );
     log('Schedule Map: ${doesScheduleModel.toMap()}');
 
-final dailyDoses = selectedDays.map((day) {
-  return DailyDoesModel(
-    scheduleId: 0,
-    dayOfWeek: day,
-    doseAmount: dosesByDay[day]!,
-  );
-}).toList();
+    final dailyDoses = selectedDays.map((day) {
+      return DailyDoesModel(
+        scheduleId: 0,
+        dayOfWeek: day,
+        doseAmount: dosesByDay[day]!,
+      );
+    }).toList();
 
     final result = await addMedicineUseCase.addMedicine(
       medicineModel: medicineModel,

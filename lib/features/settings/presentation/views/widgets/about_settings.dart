@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:medicine_reminder/core/constants/assets.dart';
@@ -48,10 +47,7 @@ class _AboutSettingsState extends State<AboutSettings> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                localization.splashTitle,
-                textAlign: TextAlign.center,
-              ),
+              Text(localization.splashTitle, textAlign: TextAlign.center),
               const SizedBox(height: 12),
               Text(
                 '${localization.version} ${packageInfo.version}',
@@ -111,9 +107,7 @@ class _AboutSettingsState extends State<AboutSettings> {
         FutureBuilder<PackageInfo>(
           future: _packageInfoFuture,
           builder: (context, snapshot) {
-            final version = snapshot.hasData
-                ? snapshot.data!.version
-                : '...';
+            final version = snapshot.hasData ? snapshot.data!.version : '...';
 
             return SettingsTile(
               icon: Icons.code,

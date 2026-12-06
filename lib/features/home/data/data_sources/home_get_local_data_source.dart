@@ -132,8 +132,10 @@ class HomeGetLocalDataSource {
     return medicines.entries
         .where((entry) {
           final medicineId = entry.key;
+          final schedule = schedules[medicineId];
 
-          return schedules[medicineId] != null &&
+          return schedule != null &&
+              schedule.selectedDays.contains(currentDayIndex) &&
               dailyDoses[medicineId]!.isNotEmpty;
         })
         .map((entry) {
