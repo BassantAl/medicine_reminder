@@ -23,32 +23,39 @@ class MedicineDetailsBody extends StatelessWidget {
         BlocProvider(create: (context) => getIt<DeleteMedicineCubit>()),
       ],
 
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MedicineDetailsInformationSection(
-              localization: localization,
-              medicine: medicine,
-            ),
-            const SizedBox(height: 20),
-            MedicineDetailsScheduleSection(
-              localization: localization,
-              medicine: medicine,
-            ),
-            const SizedBox(height: 30),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal:  8.0),
-              child: EditMedicineButton(homeMedicineModel: medicine),
-            ),
-            const SizedBox(height: 15),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal:  8.0),
-              child: DeleteMedicineButton(medicineId: medicine.medicine.id!),
-            ),
-            const SizedBox(height: 30),
-          ],
+      child: Form(
+        key: key,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MedicineDetailsInformationSection(
+                localization: localization,
+                medicine: medicine,
+              ),
+              const SizedBox(height: 20),
+              MedicineDetailsScheduleSection(
+                localization: localization,
+                medicine: medicine,
+              ),
+              const SizedBox(height: 30),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: EditMedicineButton(
+             medicine: medicine,
+                ),
+              ),
+              const SizedBox(height: 15),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: DeleteMedicineButton(
+                  medicineId: medicine.medicine.id!,
+                ),
+              ),
+              const SizedBox(height: 30),
+            ],
+          ),
         ),
       ),
     );

@@ -46,16 +46,16 @@ class DailyDoseItem extends StatelessWidget {
             initialValue: initialDose?.toString(),
             hintText: localization.dose,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return localization.pleaseEnterDoseAmount;
-              }
-              final dose = double.tryParse(value.trim());
-              if (dose == null || dose <= 0) {
-                return localization.pleaseEnterValidDose;
-              }
-              return null;
-            },
+            // validator: (value) {
+            //   if (value == null || value.trim().isEmpty) {
+            //     return localization.pleaseEnterDoseAmount;
+            //   }
+            //   final dose = double.tryParse(value.trim());
+            //   if (dose == null || dose <= 0) {
+            //     return localization.pleaseEnterValidDose;
+            //   }
+            //   return null;
+            // },
             onSaved: (value) {
               if (sameDoseEveryDay) return;
 

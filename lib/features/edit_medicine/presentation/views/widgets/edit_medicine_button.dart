@@ -27,11 +27,11 @@ class EditMedicineButton extends StatelessWidget {
           context.go(AppRoutes.homeView);
         }
 
-        if (state is UpdateMedicineFailure) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.failure.errorMessage)));
-        }
+        // if (state is UpdateMedicineFailure) {
+        //   ScaffoldMessenger.of(
+        //     context,
+        //   ).showSnackBar(SnackBar(content: Text(state.failure.errorMessage)));
+        // }
       },
       child: BlocBuilder<UpdateMedicineCubit, UpdateMedicineState>(
         builder: (context, state) {
