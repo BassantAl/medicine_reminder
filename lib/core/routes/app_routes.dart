@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medicine_reminder/core/di/service_locator.dart';
 import 'package:medicine_reminder/features/add_medicine/presentation/views/add_medicine_view.dart';
+import 'package:medicine_reminder/features/analytics/presentation/manager/cubit/analytics_cubit.dart';
 import 'package:medicine_reminder/features/analytics/presentation/views/analytics_view.dart';
 import 'package:medicine_reminder/features/edit_medicine/presentation/views/edit_medicine_view.dart';
 import 'package:medicine_reminder/features/home/data/models/home_medicines_model.dart';
@@ -46,26 +47,32 @@ abstract class AppRoutes {
       GoRoute(
         path: editMedicineView,
         builder: (context, state) {
-          return EditMedicineView(homeMedicineModel : state.extra as HomeMedicineModel,);
+          return EditMedicineView(
+            homeMedicineModel: state.extra as HomeMedicineModel,
+          );
         },
       ),
-     GoRoute(
-  path: AppRoutes.medicineDetailsView,
-  builder: (context, state) {
-    final dose = state.extra as MedicineDoseData;
+      GoRoute(
+        path: AppRoutes.medicineDetailsView,
+        builder: (context, state) {
+          final dose = state.extra as MedicineDoseData;
 
-    return BlocProvider(
-      create: (context) => getIt<GetMedicineDetailsCubit>()
-        ..getMedicineDetails(
-          medicineId: dose.medicine.medicine.id!,
-        ),
-      child: const MedicineDetailsView(),
-    );
-  },
-),
+          return BlocProvider(
+            create: (context) =>
+                getIt<GetMedicineDetailsCubit>()
+                  ..getMedicineDetails(medicineId: dose.medicine.medicine.id!),
+            child: const MedicineDetailsView(),
+          );
+        },
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return MainView(navigationShell: navigationShell);
+          return BlocProvider(
+            create: (context) => getIt<AnalyticsCubit>()
+            ..getWeeklyAnalytics(),
+
+            child: MainView(navigationShell: navigationShell),
+          );
         },
         branches: [
           StatefulShellBranch(

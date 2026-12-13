@@ -23,18 +23,14 @@ class CustomPrimaryButton extends StatelessWidget {
       width: double.infinity,
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [color?? colorScheme.primary, color ?? colorScheme.primary.withAlpha(190)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
+        color: color?? colorScheme.primary,
           borderRadius: BorderRadius.circular(50),
           boxShadow: [
-            BoxShadow(
-              color: colorScheme.primary.withValues(alpha: 0.4),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
+            // BoxShadow(
+            //   color: colorScheme.primary.withValues(alpha: 0.4),
+            //   blurRadius: 8,
+            //   offset: const Offset(0, 3),
+            // ),
           ],
         ),
         child: ElevatedButton(

@@ -5,8 +5,8 @@ import 'package:medicine_reminder/core/widgets/custom_button.dart';
 import 'package:medicine_reminder/features/home/data/models/home_medicines_model.dart';
 import 'package:medicine_reminder/generated/l10n.dart';
 
-class EditMedicineButton extends StatelessWidget {
-  const EditMedicineButton({super.key, required this.medicine});
+class EditButton extends StatelessWidget {
+  const EditButton ({super.key, required this.medicine});
 final HomeMedicineModel medicine;
   @override
   Widget build(BuildContext context) {

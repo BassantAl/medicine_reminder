@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medicine_reminder/features/analytics/presentation/manager/cubit/analytics_cubit.dart';
 import 'package:medicine_reminder/generated/l10n.dart';
 
 class MainView extends StatelessWidget {
@@ -13,6 +15,10 @@ class MainView extends StatelessWidget {
         currentIndex: navigationShell.currentIndex,
         onTap: (value) {
           navigationShell.goBranch(value);
+
+          if (value == 1) {
+            context.read<AnalyticsCubit>().getWeeklyAnalytics();
+          }
         },
         items: [
           BottomNavigationBarItem(
@@ -23,7 +29,7 @@ class MainView extends StatelessWidget {
           BottomNavigationBarItem(
             icon: Icon(Icons.analytics_outlined),
             activeIcon: Icon(Icons.analytics),
-    
+
             label: S.of(context).analytics,
           ),
           BottomNavigationBarItem(
