@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:medicine_reminder/core/di/service_locator.dart';
 import 'package:medicine_reminder/core/localization/cubit/local_cubit.dart';
 import 'package:medicine_reminder/core/routes/app_routes.dart';
+import 'package:medicine_reminder/core/services/notification_service.dart';
 import 'package:medicine_reminder/core/services/shared_refernces_singletone.dart';
 import 'package:medicine_reminder/core/theme/app_theme.dart';
 import 'package:medicine_reminder/core/theme/cubit/theme_cubit.dart';
@@ -19,6 +20,11 @@ void main() async {
   await SharedReferncesSingletone.init();
 
   setUp();
+  final notificationService = getIt<NotificationService>();
+
+await notificationService.initialize();
+
+await notificationService.requestPermissions();
   Bloc.observer = MyBlockObserver();
 
   runApp(
