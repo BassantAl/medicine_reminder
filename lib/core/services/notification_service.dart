@@ -117,19 +117,35 @@ class NotificationService {
     return await _notifications.pendingNotificationRequests();
   }
 
-  Future<void> scheduleMedicineNotification({
-    required MedicineDoseOccurrence occurrence,
-    required String title,
-    required String body,
-  }) async {
-    await scheduleNotification(
+
+Future<void> scheduleMedicineNotification({
+  required MedicineDoseOccurrence occurrence,
+  required String title,
+  required String body,
+}) async {
+  final now = tz.TZDateTime.now(tz.local);
+
+  if (!occurrence.scheduledDate.isAfter(now)) {
+    await _notifications.show(
       id: occurrence.notificationId,
       title: title,
       body: body,
-      scheduledDate: occurrence.scheduledDate,
+      notificationDetails: getNotificationDetails(),
       payload: occurrence.medicineId.toString(),
     );
+
+    return;
   }
+
+  await scheduleNotification(
+    id: occurrence.notificationId,
+    title: title,
+    body: body,
+    scheduledDate: occurrence.scheduledDate,
+    payload: occurrence.medicineId.toString(),
+  );
+}
+
 
   Future<void> scheduleMedicineNotifications({
     required List<MedicineDoseOccurrence> occurrences,
