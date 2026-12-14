@@ -150,5 +150,18 @@
   "shareFeedback": "شاركنا رأيك",
   "appVersion": "إصدار التطبيق",
   "version": "الإصدار",
-  "close": "إغلاق"
+  "close": "إغلاق",
+   "medicineNotificationTitle": "تذكير بالدواء",
+"medicineNotificationBody": "حان موعد تناول {medicineName}. جرعتك هي {doseAmount}.",
+
+"@medicineNotificationBody": {
+  "placeholders": {
+    "medicineName": {
+      "type": "String"
+    },
+    "doseAmount": {
+      "type": "String"
+    }
+  }
+}
 }

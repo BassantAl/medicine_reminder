@@ -1,7 +1,9 @@
 import 'package:get_it/get_it.dart';
 import 'package:medicine_reminder/core/database/app_database.dart';
 import 'package:medicine_reminder/core/services/notification_service.dart';
+import 'package:medicine_reminder/features/add_medicine/data/data_sources/all_medicines_notifications_data_source.dart';
 import 'package:medicine_reminder/features/add_medicine/data/data_sources/medicine_local_data_source.dart';
+import 'package:medicine_reminder/features/add_medicine/data/medicine_notification_scheduler.dart';
 import 'package:medicine_reminder/features/add_medicine/data/repos/add_medicine_repo_impl.dart';
 import 'package:medicine_reminder/features/add_medicine/domain/repos/add_medicine_repo.dart';
 import 'package:medicine_reminder/features/add_medicine/domain/use_cases/add_medicine_use_case.dart';
@@ -31,9 +33,7 @@ import 'package:medicine_reminder/features/edit_medicine/presentation/manager/up
 
 final getIt = GetIt.instance;
 void setUp() {
-  getIt.registerLazySingleton<NotificationService>(
-  () => NotificationService(),
-);
+  getIt.registerLazySingleton<NotificationService>(() => NotificationService());
   getIt.registerSingleton<AppDatabase>(AppDatabase.instance);
   getIt.registerSingleton<MedicineLocalDataSource>(
     MedicineLocalDataSource(appDatabase: getIt.get<AppDatabase>()),
@@ -41,8 +41,19 @@ void setUp() {
   getIt.registerLazySingleton<AddMedicineRepo>(
     () => AddMedicineRepoImpl(
       medicineLocalDataSource: getIt<MedicineLocalDataSource>(),
+      allMedicinesNotificationsDataSource: getIt<AllMedicinesNotificationsDataSource>(),
+      notificationScheduler: getIt<MedicineNotificationScheduler>(),
+      notificationService: getIt<NotificationService>(),
     ),
   );
+  getIt.registerLazySingleton<MedicineNotificationScheduler>(
+    () => MedicineNotificationScheduler(),
+  );
+  getIt.registerLazySingleton<AllMedicinesNotificationsDataSource>(
+  () => AllMedicinesNotificationsDataSource(
+    database: getIt<AppDatabase>(),
+  ),
+);
   getIt.registerLazySingleton<AddMedicineUseCase>(() {
     return AddMedicineUseCase(addMedicineRepo: getIt<AddMedicineRepo>());
   });
@@ -69,14 +80,18 @@ void setUp() {
   });
 
   getIt.registerLazySingleton<MedicineDetailsLocalDataSource>(() {
-    return MedicineDetailsLocalDataSource();
+    return MedicineDetailsLocalDataSource(database: getIt<AppDatabase>());
   });
 
-  getIt.registerLazySingleton<MedicineDetailsRepo>(() {
-    return MedicineDetailsRepoImpl(
-      localDataSource: getIt<MedicineDetailsLocalDataSource>(),
-    );
-  });
+getIt.registerLazySingleton<MedicineDetailsRepo>(
+  () => MedicineDetailsRepoImpl(
+    localDataSource: getIt<MedicineDetailsLocalDataSource>(),
+    allMedicinesNotificationsDataSource:
+        getIt<AllMedicinesNotificationsDataSource>(),
+    notificationScheduler: getIt<MedicineNotificationScheduler>(),
+    notificationService: getIt<NotificationService>(),
+  ),
+);
 
   getIt.registerLazySingleton<GetMedicineDetailsUseCase>(() {
     return GetMedicineDetailsUseCase(getIt<MedicineDetailsRepo>());
@@ -90,7 +105,12 @@ void setUp() {
     () => UpdateMedicineDetails(),
   );
   getIt.registerLazySingleton<EditMedicineRepo>(
-    () => EditMedicineRepoImpl(localDataSource: getIt<UpdateMedicineDetails>()),
+    () => EditMedicineRepoImpl(
+      localDataSource: getIt<UpdateMedicineDetails>(),
+      allMedicinesNotificationsDataSource: getIt<AllMedicinesNotificationsDataSource>(),
+      notificationScheduler: getIt<MedicineNotificationScheduler>(),
+      notificationService: getIt<NotificationService>(),
+    ),
   );
 
   getIt.registerLazySingleton<UpdateMedicineUseCase>(
@@ -112,26 +132,18 @@ void setUp() {
   );
 
   getIt.registerLazySingleton<AnalyticsLocalDataSource>(
-  () => AnalyticsLocalDataSource(
-    appDatabase: getIt(),
-  ),
-);
+    () => AnalyticsLocalDataSource(appDatabase: getIt()),
+  );
 
-getIt.registerLazySingleton<AnalyticsRepo>(
-  () => AnalyticsRepoImpl(
-    localDataSource: getIt(),
-  ),
-);
+  getIt.registerLazySingleton<AnalyticsRepo>(
+    () => AnalyticsRepoImpl(localDataSource: getIt()),
+  );
 
-getIt.registerLazySingleton<GetWeeklyAnalyticsUseCase>(
-  () => GetWeeklyAnalyticsUseCase(
-    analyticsRepo: getIt(),
-  ),
-);
+  getIt.registerLazySingleton<GetWeeklyAnalyticsUseCase>(
+    () => GetWeeklyAnalyticsUseCase(analyticsRepo: getIt()),
+  );
 
-getIt.registerFactory<AnalyticsCubit>(
-  () => AnalyticsCubit(
-    getWeeklyAnalyticsUseCase: getIt(),
-  ),
-);
+  getIt.registerFactory<AnalyticsCubit>(
+    () => AnalyticsCubit(getWeeklyAnalyticsUseCase: getIt()),
+  );
 }

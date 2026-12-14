@@ -1,15 +1,13 @@
 import 'package:medicine_reminder/core/database/app_database.dart';
-import 'package:medicine_reminder/core/di/service_locator.dart';
-
 import 'package:medicine_reminder/features/add_medicine/data/models/daily_does_model.dart';
 import 'package:medicine_reminder/features/add_medicine/data/models/does_schedule_model.dart';
 import 'package:medicine_reminder/features/add_medicine/data/models/medicine_model.dart';
-
 import 'package:medicine_reminder/features/home/data/models/home_medicines_model.dart';
 import 'package:medicine_reminder/features/home/data/models/dose_history_model.dart';
 
 class MedicineDetailsLocalDataSource {
-  final database = getIt<AppDatabase>();
+  MedicineDetailsLocalDataSource({required this.database});
+  final AppDatabase database;
 
   Future<HomeMedicineModel?> getMedicineDetails({
     required int medicineId,
@@ -159,4 +157,6 @@ class MedicineDetailsLocalDataSource {
       await txn.delete('Medicine', where: 'id = ?', whereArgs: [medicineId]);
     });
   }
+
+
 }

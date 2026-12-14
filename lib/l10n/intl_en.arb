@@ -151,5 +151,18 @@
   "shareFeedback": "Share your feedback",
   "appVersion": "App Version",
   "version": "Version",
-  "close": "Close"
+  "close": "Close",
+  "medicineNotificationTitle": "Medicine Reminder",
+"medicineNotificationBody": "It is time to take {medicineName}. Your dose is {doseAmount}.",
+
+"@medicineNotificationBody": {
+  "placeholders": {
+    "medicineName": {
+      "type": "String"
+    },
+    "doseAmount": {
+      "type": "String"
+    }
+  }
+}
 }

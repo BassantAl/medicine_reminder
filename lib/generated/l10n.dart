@@ -1044,6 +1044,26 @@ class S {
   String get close {
     return Intl.message('Close', name: 'close', desc: '', args: []);
   }
+
+  /// `Medicine Reminder`
+  String get medicineNotificationTitle {
+    return Intl.message(
+      'Medicine Reminder',
+      name: 'medicineNotificationTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It is time to take {medicineName}. Your dose is {doseAmount}.`
+  String medicineNotificationBody(String medicineName, String doseAmount) {
+    return Intl.message(
+      'It is time to take $medicineName. Your dose is $doseAmount.',
+      name: 'medicineNotificationBody',
+      desc: '',
+      args: [medicineName, doseAmount],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

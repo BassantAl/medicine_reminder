@@ -19,12 +19,12 @@ void main() async {
 
   await SharedReferncesSingletone.init();
 
-  setUp();
+   setUp();
   final notificationService = getIt<NotificationService>();
 
 await notificationService.initialize();
 
-await notificationService.requestPermissions();
+
   Bloc.observer = MyBlockObserver();
 
   runApp(

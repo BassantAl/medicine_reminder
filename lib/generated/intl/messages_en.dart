@@ -22,6 +22,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(completed, total) => "${completed} of ${total} doses taken";
 
+  static String m1(medicineName, doseAmount) =>
+      "It is time to take ${medicineName}. Your dose is ${doseAmount}.";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "about": MessageLookupByLibrary.simpleMessage("About"),
@@ -114,6 +117,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Medicine Information",
     ),
     "medicineName": MessageLookupByLibrary.simpleMessage("Medicine Name"),
+    "medicineNotificationBody": m1,
+    "medicineNotificationTitle": MessageLookupByLibrary.simpleMessage(
+      "Medicine Reminder",
+    ),
     "medicinePerformance": MessageLookupByLibrary.simpleMessage(
       "Medicine Performance",
     ),

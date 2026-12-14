@@ -23,6 +23,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(completed, total) =>
       "تم تناول ${completed} من أصل ${total} جرعات";
 
+  static String m1(medicineName, doseAmount) =>
+      "حان موعد تناول ${medicineName}. جرعتك هي ${doseAmount}.";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "about": MessageLookupByLibrary.simpleMessage("حول التطبيق"),
@@ -113,6 +116,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "معلومات الدواء",
     ),
     "medicineName": MessageLookupByLibrary.simpleMessage("اسم الدواء"),
+    "medicineNotificationBody": m1,
+    "medicineNotificationTitle": MessageLookupByLibrary.simpleMessage(
+      "تذكير بالدواء",
+    ),
     "medicinePerformance": MessageLookupByLibrary.simpleMessage("أداء الأدوية"),
     "missed": MessageLookupByLibrary.simpleMessage("لم يتم التناول"),
     "monday": MessageLookupByLibrary.simpleMessage("الإثنين"),

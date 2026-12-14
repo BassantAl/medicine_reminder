@@ -1,5 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:medicine_reminder/features/add_medicine/data/medicine_notification_scheduler.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -66,6 +67,8 @@ class NotificationService {
       presentAlert: true,
       presentBadge: true,
       presentSound: true,
+      presentList: true,
+      presentBanner: true,
     );
 
     return const NotificationDetails(android: androidDetails, iOS: iosDetails);
@@ -89,6 +92,7 @@ class NotificationService {
     required String title,
     required String body,
     required tz.TZDateTime scheduledDate,
+    String? payload,
   }) async {
     await _notifications.zonedSchedule(
       id: id,
@@ -97,6 +101,7 @@ class NotificationService {
       scheduledDate: scheduledDate,
       notificationDetails: getNotificationDetails(),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: payload,
     );
   }
 
@@ -110,5 +115,56 @@ class NotificationService {
 
   Future<List<PendingNotificationRequest>> getPendingNotifications() async {
     return await _notifications.pendingNotificationRequests();
+  }
+
+  Future<void> scheduleMedicineNotification({
+    required MedicineDoseOccurrence occurrence,
+    required String title,
+    required String body,
+  }) async {
+    await scheduleNotification(
+      id: occurrence.notificationId,
+      title: title,
+      body: body,
+      scheduledDate: occurrence.scheduledDate,
+      payload: occurrence.medicineId.toString(),
+    );
+  }
+
+  Future<void> scheduleMedicineNotifications({
+    required List<MedicineDoseOccurrence> occurrences,
+    required String title,
+    required String Function(MedicineDoseOccurrence) bodyBuilder,
+  }) async {
+    if (occurrences.isEmpty) return;
+
+    for (final occurrence in occurrences) {
+      await scheduleMedicineNotification(
+        occurrence: occurrence,
+        title: title,
+        body: bodyBuilder(occurrence),
+      );
+    }
+  }
+
+  Future<void> cancelMedicineNotifications({
+    required List<MedicineDoseOccurrence> occurrences,
+  }) async {
+    for (final occurrence in occurrences) {
+      await cancelNotification(occurrence.notificationId);
+    }
+  }
+
+  Future<void> cancelMedicineNotificationsById({
+    required int medicineId,
+  }) async {
+    final pendingNotifications = await _notifications
+        .pendingNotificationRequests();
+
+    for (final notification in pendingNotifications) {
+      if (notification.payload == medicineId.toString()) {
+        await _notifications.cancel(id: notification.id);
+      }
+    }
   }
 }

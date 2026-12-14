@@ -1,4 +1,3 @@
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedReferncesSingletone {
@@ -18,11 +17,11 @@ class SharedReferncesSingletone {
   static bool getBool({
     required String key,
   }) {
-    return _instance.getBool(key)??false;
+    return _instance.getBool(key) ?? false;
   }
 
   static String? getString({
-    required String key,x
+    required String key,
   }) {
     return _instance.getString(key);
   }

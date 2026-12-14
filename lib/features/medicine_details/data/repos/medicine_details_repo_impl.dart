@@ -1,13 +1,32 @@
 import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
+
 import 'package:medicine_reminder/core/errors/failure.dart';
+import 'package:medicine_reminder/core/services/notification_service.dart';
+import 'package:medicine_reminder/core/services/shared_refernces_singletone.dart';
+
+import 'package:medicine_reminder/features/add_medicine/data/data_sources/all_medicines_notifications_data_source.dart';
+import 'package:medicine_reminder/features/add_medicine/data/medicine_notification_scheduler.dart';
+
 import 'package:medicine_reminder/features/home/data/models/home_medicines_model.dart';
+
 import 'package:medicine_reminder/features/medicine_details/data/data_sources/medicine_details_local_data_source.dart';
 import 'package:medicine_reminder/features/medicine_details/domain/repos/medicine_details_repo.dart';
 
+import 'package:medicine_reminder/generated/l10n.dart';
+
 class MedicineDetailsRepoImpl extends MedicineDetailsRepo {
   final MedicineDetailsLocalDataSource localDataSource;
+  final AllMedicinesNotificationsDataSource allMedicinesNotificationsDataSource;
+  final MedicineNotificationScheduler notificationScheduler;
+  final NotificationService notificationService;
 
-  MedicineDetailsRepoImpl({required this.localDataSource});
+  MedicineDetailsRepoImpl({
+    required this.localDataSource,
+    required this.allMedicinesNotificationsDataSource,
+    required this.notificationScheduler,
+    required this.notificationService,
+  });
 
   @override
   Future<Either<Failure, HomeMedicineModel?>> getMedicineDetails({
@@ -26,7 +45,50 @@ class MedicineDetailsRepoImpl extends MedicineDetailsRepo {
 
   @override
   Future<void> deleteMedicine(int medicineId) async {
-    await localDataSource.deleteMedicine(medicineId);
-  }
+    try {
+      await localDataSource.deleteMedicine(medicineId);
 
+      final allMedicines = await allMedicinesNotificationsDataSource
+          .getAllMedicinesForNotifications();
+
+      await notificationService.cancelMedicineNotificationsById(
+        medicineId: medicineId,
+      );
+
+      for (final item in allMedicines) {
+        await notificationService.cancelMedicineNotificationsById(
+          medicineId: item.medicine.id!,
+        );
+      }
+
+      final languageCode =
+          SharedReferncesSingletone.getString(key: 'app_locale') ?? 'ar';
+
+      final localization = await S.delegate.load(Locale(languageCode));
+
+      final allOccurrences = allMedicines
+          .expand(
+            (item) =>
+                notificationScheduler.getUpcomingOccurrences(medicine: item),
+          )
+          .toList();
+
+      allOccurrences.sort((a, b) => a.scheduledDate.compareTo(b.scheduledDate));
+
+      final upcomingOccurrences = allOccurrences.take(64).toList();
+
+      await notificationService.scheduleMedicineNotifications(
+        occurrences: upcomingOccurrences,
+        title: localization.medicineNotificationTitle,
+        bodyBuilder: (occurrence) {
+          return localization.medicineNotificationBody(
+            occurrence.medicineName,
+            occurrence.doseAmount.toString(),
+          );
+        },
+      );
+    } catch (e) {
+      throw Exception('Failed to delete medicine: $e');
+    }
+  }
 }

@@ -6,7 +6,11 @@ import 'package:medicine_reminder/features/home/presentation/manager/manage_does
 import 'package:medicine_reminder/features/home/presentation/views/widgets/custom_skip_or_take_button.dart';
 
 class CustomDoesCardButtons extends StatelessWidget {
-  const CustomDoesCardButtons({super.key, required this.doseTime, required this.dailyDose});
+  const CustomDoesCardButtons({
+    super.key,
+    required this.doseTime,
+    required this.dailyDose,
+  });
   final String doseTime;
   final DailyDoesModel dailyDose;
   @override
@@ -30,10 +34,13 @@ class CustomDoesCardButtons extends StatelessWidget {
             },
           ),
         ),
+
+      
       ],
     );
   }
-    void _updateStatus(BuildContext context, DoesStatusEnum status) {
+
+  void _updateStatus(BuildContext context, DoesStatusEnum status) {
     context.read<ManageDoesHistoryCubit>().manageDoesHistory(
       dailyDoseId: dailyDose.id!,
       date: DateTime.now(),
@@ -42,4 +49,3 @@ class CustomDoesCardButtons extends StatelessWidget {
     );
   }
 }
-
